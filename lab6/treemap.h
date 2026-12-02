@@ -61,13 +61,13 @@ template <class K, class V> struct treemap_t {
     else
       return lookup(&cur->left, cur, key, create);
   }
-  void set_at(const K key, const V value) {
-    node_t *cur = lookup(&root, nullptr, &key, true);
+  void set_at(const K &key, const V &value) {
+    node_t *cur = lookup(&root, nullptr, key, true);
     cur->value = value;
   }
 
-  V at(const K key) {
-    node_t *cur = lookup(&root, nullptr, &key, false);
+  V &at(const K &key) {
+    node_t *cur = lookup(&root, nullptr, key, false);
 
     if (cur == nullptr) {
       cout << "key does not exist" << endl;
